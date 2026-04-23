@@ -1,0 +1,261 @@
+/* ============================================================
+   頁面基礎佈局
+   ============================================================ */
+.message-wall-container {
+    width: 100%;
+    margin-top: 20px;
+    padding-bottom: 100px; /* 為右下角按鈕留空間 */
+}
+
+.message-wall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+    min-height: 100px; /* 調小高度，沒留言時才不會太空 */
+}
+
+.sticky-note{
+    padding:10px;
+    width:250px;
+    height:auto;
+}
+
+.sticky-note .note-mood{
+    font-size:25px;
+}
+
+/* ============================================================
+   右下角懸浮按鈕
+   ============================================================ */
+.open-editor {
+    position: fixed; 
+    bottom: 30px;
+    right: 30px;
+    padding: 12px 24px;
+    background-color: #cfad3b;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 999;      /* 確保在便利貼上方 */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.open-editor:hover {
+    transform: scale(1.05);
+}
+
+/* ============================================================
+   彈窗遮罩層
+   ============================================================ */
+.editor-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    display: flex !important;
+    align-items: center !important;    /* 垂直置中 */
+    justify-content: center !important; /* 水平置中 */
+    z-index: 10000;    /* 最高層級 */
+    -webkit-backdrop-filter:blur(8px); /*確保Safari瀏覽器也能模糊*/
+}
+
+/* 隱藏彈窗用 */
+.editor-hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   編輯器本體
+   ============================================================ */
+.message-editor { 
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    margin: 0 !important;   /* 由 Flexbox 負責置中，不要自帶 margin */
+}
+
+/*關閉按鈕*/
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+/*編輯器內的輸入框與標題*/
+.message-editor h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    margin-left: 0;
+}
+
+#messageInput {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#messageInput:focus {
+    border-color: #cfad3b;
+}
+
+/* ============================================================
+   暱稱&便條紙&心情
+   ============================================================ */
+.enter{
+    margin-bottom:10px;
+}
+
+#userName,#colorSelect {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.enter{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.mood-select p{
+    margin-left:0;
+    font-size:20px;
+    font-weight:700;
+}
+
+/*把radio原生的圈圈去除*/
+.mood input[type="radio"] {
+    display: none;
+}
+
+.mood input[type="radio"]:checked + .mood-emoji {
+    background-color: #cfad3b; /* 你的主題金 */
+    border-color: #b59632;
+    transform: scale(1.2);
+}
+
+.mood {
+    font-size: 24px;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: inline-block;
+    border: 2px solid transparent; /*預留邊框位置*/
+}
+
+.mood:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.1);
+}
+
+.mood-emoji {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;  /* 讓表情在圓圈內置中 */
+    align-items: center;   /* 垂直置中 */
+    justify-content: center; /* 水平置中 */
+    border-radius: 50%; /* 底色也是正圓 */
+}
+
+
+/* ============================================================
+   表情符號工具與送出按鈕
+   ============================================================ */
+.editor-tools {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 15px 0; 
+}
+
+.emoji-selector-container {
+    position: relative;
+    display: inline-block;
+}
+
+#emojiToggleBtn {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#emojiPicker {
+    position: absolute;
+    bottom: 55px;
+    left: 0;
+    width: 260px;
+    height: 220px;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    overflow-y: auto;
+    padding: 12px;
+    z-index: 1001;
+    border-radius: 12px;
+}
+
+.emoji-picker-hidden {
+    display: none !important;
+}
+
+#submitBtn {
+    width: 100%;
+    padding: 14px;
+    background-color: #cfad3b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#submitBtn:hover {
+    background-color: #b59632;
+}
+
+/**/
+
+#report-news, #report-schedule{
+    margin-left:60px;
+}

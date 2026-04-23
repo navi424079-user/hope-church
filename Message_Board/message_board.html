@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--連結圖示字典-->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <title>卓越希望行道會</title>
+        <link href="board.css" rel="stylesheet"/>
+        <link href="../index.css" rel="stylesheet"/>
+        <link href="../church_logo.png" rel="icon"/> 
+    </head>
+
+    <body>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../church_logo.png" alt="教會 Logo" class="logo-img">
+                <span>卓越希望行道會</span>
+            </div>
+            
+            <!--三條線-->
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="../index.html">首頁</a></li>
+                <li><a href="../about_us.html">關於我們</a></li>
+                <li><a href="../new_friends.html">新朋友</a></li>
+                <li><a href="../teamwork/join_team.html">我要服事</a></li>
+                <li><a href="../groups/group.html">加入小組</a></li>
+                <li><a href="../weekly_report.html">每週週報</a></li>
+                <li><a href="../services.html">服務內容</a></li>
+                <li><a href="../activities/activities.html">各項活動</a></li>
+                <li><a href="message_board.html">留言板</a></li>
+                <!--圖示超連結：target用新分頁開啟，搜尋圖示：商標fa-brand,一般圖示fa-solid-->
+                <li><a href="https://www.youtube.com/@Hope_and_ExcellentChurch" target="_blank">
+                    <i class="fa-brands fa-youtube"></i></a></li>
+                <li><a href="https://www.facebook.com/profile.php?id=61558082871313&mibextid=ZbWKwL" target="_blank">
+                    <i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href="tel:0425872904" class="contact-link">
+                    <i class="fa-solid fa-phone"></i>04-25872904</a></li>
+            </ul>
+        </nav>
+
+        <h6>留言板</h6>
+        <h2>留下想說的話...</h2>
+
+        <section class="message-wall-container">
+            <div id="messageWall" class="message-wall"></div>
+        </section>
+
+        <div id="editorOverlay" class="editor-overlay editor-hidden">
+            <div class="message-editor">
+                <div class="enter">
+                    <label for="username">暱稱</label>
+                    <input type="text" id="userName" placeholder="幫自己取一個筆名吧！" maxlength="10"> <!--maxlength設定使用者輸入上限-->
+                </div>
+
+                <div class="enter">
+                    <label for="colorSelect">便條紙顏色</label>
+                    <select id="colorSelect">
+                        <option value="#fff9c4">經典黃</option>
+                        <option value="#ffcdd2">淡雅粉</option>
+                        <option value="#c8e6c9">清新綠</option>
+                        <option value="#bbdefb">天空藍</option>
+                        <option value="#e1bee7">夢幻紫</option>
+                    </select>
+                </div>
+
+                <div class="mood-select">
+                    <p>現在心情</p>
+                    <label class="mood"> <!--label把文字和貼圖連結-->
+                        <input type="radio" name="mood" value="😆"> <!--後端存取命名-->
+                        <span class="mood-emoji">😆</span>
+                    </label>
+
+                    <label class="mood">
+                        <input type="radio" name="mood" value="😭">
+                        <span class="mood-emoji">😭</span>
+                    </label>
+
+                    <label class="mood">
+                        <input type="radio" name="mood" value="🥹">
+                        <span class="mood-emoji">🥹</span>
+                    </label>
+
+                    <label class="mood">
+                        <input type="radio" name="mood" value="😡">
+                        <span class="mood-emoji">😡</span>
+                    </label>
+
+                    <label class="mood">
+                        <input type="radio" name="mood" value="🤯">
+                        <span class="mood-emoji">🤯</span>
+                    </label>
+
+                    <label class="mood">
+                        <input type="radio" name="mood" value="😇">
+                        <span class="mood-emoji">😇</span>
+                    </label>
+
+                    <label class="mood">
+                        <input type="radio" name="mood" value="😳">
+                        <span class="mood-emoji">😳</span>
+                    </label>
+                </div>
+
+                <button id="closeEditorBtn" class="close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button> <!--關閉按鈕-->
+
+                <h2>撰寫留言</h2>
+                <textarea id="messageInput" placeholder="想說些什麼嗎..."></textarea> <!--多行文字輸入框textarea，placeholder提示文字-->
+                    
+                <div class="editor-tools">
+                    <div class="emoji-selector-container">
+                        <button type="button" id="emojiToggleBtn">
+                            <i class="fa-regular fa-face-kiss-wink-heart"></i>更多貼圖
+                        </button>
+                        <div id="emojiPicker" class="emoji-picker-hidden"></div>
+                    </div>
+                </div>
+                <button id="submitBtn">送出留言 (需經管理員審核)</button>
+            </div>
+        </div>
+
+        <div id="openEditor" class="open-editor">
+                <i class="fa-solid fa-pen-to-square"></i>我想留言
+        </div>
+
+        <script src="emoji.js"></script>
+        <script type="module" src="firebase_config.js"></script>
+    </body>
+</html>

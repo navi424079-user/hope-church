@@ -1,0 +1,146 @@
+/*週報按鈕*/
+h2{
+    margin:20px 20px 20px 50px;
+}
+
+/*標題之間*/
+.month-group {
+    width: 100%;
+    margin-bottom: 30px; /*每個月分之間的距離*/
+    display: block;      /*強制換行*/
+}
+
+/*標題本身*/
+.month-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+    border-left: 5px solid #e53512ed; /*加個小色塊裝飾*/
+    padding-left: 15px;
+}
+
+.bulletin-section {
+    padding: 40px; /*決定這塊和前後內容的距離*/
+    background-color: #ffb7a9ed;
+}
+
+.history-list {
+    display:flex; 
+    flex-wrap: wrap;  /*卡片太多自動換行*/
+    gap: 15px; /*卡片間距*/
+    padding:20px; /*卡片與頁邊距離，padding:上下 左右*/
+}
+
+.history-list li {
+    list-style-type: none; /*移除清單黑點*/
+}
+
+.date-date{
+    background: white;
+    padding: 20px; /*文字到卡片邊緣距離*/
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /*輕微陰影*/
+    text-decoration: none; /*去掉連結底線*/
+    color: #333;
+    transition: transform 0.3s;
+    text-align:center;
+    transition:transform 0.3s,opacity 0.3s; /*第一個動畫,第二個動畫(透明度) 持續時間*/
+}
+
+.date-date:hover {
+    transform: translateY(-5px); /*移上去會浮起來*/
+    border-left: 5px solid #e9a932b5; /*增加質感*/
+}
+
+.date-date{
+    font-size: 20px;
+    color: #f7b708f0;
+    font-weight: 500;
+}
+/*週報按鈕*/
+
+
+
+/*週報*/
+/*讓導覽列下方留點空白，內容才不會太擠*/
+.content-area {
+    padding:50px 10%; /*上下 左右*/
+    background-color:#ffffff; /*淺灰色背景，跟白色週報區分開*/
+    min-height:100vh; /*幾%視窗高度*/
+}
+
+#report-title{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+#report-verse{
+    font-size:20px;
+    margin-bottom:10px;
+}
+/*週報*/
+
+
+
+
+/*搜尋框*/
+.filter-section{
+    padding:1px;
+}
+
+.search-box,.date-filter{
+    padding:10px 30px;
+}
+/*搜尋框*/
+
+/* 週報主容器 */
+#report-container {
+    max-width: 800px;      /* 限制最大寬度，閱讀起來最舒服 */
+    margin: 5px auto;     /* 上下留 40px，auto 會讓它水平置中 */
+    background-color: #fff;/* 給它白底 */
+    line-height: 1.5;      /* 加大行距，長經文才不會看得很累 */
+    color: #333;           /* 字體顏色不要全黑，深灰色比較有質感 */
+}
+
+/* 標題置中 */
+#report-title {
+    text-align: center;    /* 日期標題置中 */
+    font-size: 2.2rem;
+    font-weight:600;
+}
+
+#report-container h3{
+    margin-top:30px;
+    text-align: center;
+}
+
+#report-schedule{
+    margin-left: 40%;
+}
+
+#report-news{
+    margin-left: 20%;
+}
+
+#report-bible{
+    margin-left: 20%;
+}
+
+/* 表格基本樣式 */
+table {
+    width: 100%;
+    border-collapse: collapse; /* 讓邊框合併成一條線 */
+    margin: 15px 2%;
+    background-color: #fff;
+}
+
+th, td {
+    border: 1px solid #ddddddc1;
+    padding: 12px;
+    text-align: center;
+}
+
+#report-container h1{
+    margin-left:34%;
+}

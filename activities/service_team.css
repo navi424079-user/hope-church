@@ -1,0 +1,36 @@
+.group-img{
+    width:40%;
+    height:auto;
+    margin-left:35px;
+}
+
+.bulletin-section{
+    padding:0px 10px 20px 10px;
+}
+
+.bulletin-container{
+    display: grid; /*強大的排版方式*/
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /*自動排版，框框大小，不夠就掉下去幾行*/
+    gap:10px; /*卡片間距*/
+}
+
+.bulletin-card{
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align:center;
+    text-decoration:none;
+    color: #333;
+    font-size:20px;
+    transition: transform 0.3s;
+    text-shadow:none;
+}
+
+.bulletin-card:hover {
+    transform: translateY(-5px -3px); /*移上去會浮起來*/
+    border-left: 5px solid #e99365; /* 側面加一條藍色，增加質感 */
+}
+
+.activities_title{
+    margin-left:0 !important;
+}

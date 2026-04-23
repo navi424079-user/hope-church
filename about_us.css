@@ -1,0 +1,19 @@
+/* --- 地址與異象樣式區 --- */
+.fa-location-dot{
+    margin-left:50px;
+}
+
+.address {
+    text-decoration: none !important;   /*去掉底線*/
+    color: #000000 !important;          /*更改顏色*/
+    display: inline-flex;               /*讓圖示和文字對齊*/
+    align-items: center;
+    margin-top:10px;
+    margin-left:15px;
+    margin-bottom:20px;
+}
+
+.imagine{
+    margin-top:10px;
+    margin-left:45px;
+}

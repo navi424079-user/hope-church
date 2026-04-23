@@ -1,0 +1,244 @@
+/* 穩定機制：強制所有頁面佈局計算邏輯一致，並防止捲軸造成的左右晃動 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    overflow-y: scroll; /* 重要：強制顯示捲軸軌道，防止跳轉頁面時 Navbar 左右位移 */
+}
+
+h6{
+    font-size:35px;
+    margin-top:15px;
+    margin-left:30px;
+    margin-bottom:15px;
+    text-shadow:3px 3px 1px rgb(18,49,80,0.3); /*水平 垂直 模糊 顏色*/
+}
+
+h5{
+    font-size:30px;
+    margin-left:40px;
+    margin-bottom:5px;
+    text-shadow:none;
+}
+
+h3{
+    margin-left:30px;
+    margin-top:20px;
+    margin-bottom:10px;
+    font-size:30px;
+    text-shadow:none;
+}
+
+h2{
+    margin-left:25px;
+    margin-bottom:5px;
+    font-size:20px;
+    text-shadow:none;
+}
+
+h1{
+    font-size:15px;
+    text-shadow:none;
+}
+
+p{
+    font-size:15px;
+    margin-left:25px;
+    text-shadow:none;
+}
+
+.daily-quote-section{
+    text-align:center;
+    margin:20px 10%;
+    background-color: #f7d4a6;
+    border-left:5px solid #cfad3b; /*金邊*/
+    border-right:5px solid #cfad3b;
+}
+
+.quote-container{
+    max-width:90%;
+    margin:0 auto; /*自動將框框放在畫面中間*/
+    padding:20px;
+    background-color:white;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+.fa-quote-left{
+    color:#f1cb4f;
+    font-size: 40px;  /*調整引號大小*/
+    display: block;   /*讓它單獨佔一行*/
+    margin-bottom: 10px;  /*跟文字保持距離*/
+    
+    /* 這裡就是你要的陰影！ */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.bible_text{
+    color:#f1cb4f;
+    font-size:20px;
+    font-weight:60px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,1.5); /*左右 上下 模糊半徑 顏色 透明度*/
+}
+
+.bulletin-card {
+    display: block;      /* 務必加上這行，確保連結像塊狀一樣撐開 */
+    background: white;   /* 必須要有背景顏色，陰影才明顯 */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 20px;
+    transition: transform 0.3s;
+}
+
+/*最上面那條*/
+
+/*先把導覽列變成橫向*/
+.navbar {
+    /*上面那欄永遠都在*/
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
+
+    display: flex;           /*讓裡面的logo和清單變成左右排隊*/
+    justify-content: space-between; /*logo靠左，清單靠右*/
+    align-items: center;     /*垂直居中對齊*/
+    padding: 15px 30px;      /*固定左右 Padding (30px) 比百分比更穩定*/
+    background-color: #f8f9fa; /*給個淡淡的灰色背景*/
+    width: 100%;
+}
+
+/*處理右邊清單*/
+.nav-links {
+    display: flex;           /*讓清單裡的<li>橫著排*/
+    list-style: none;        /*去掉小黑點*/
+    margin: 0;
+    padding: 0;
+    align-items: center;     /*確保所有項目垂直置中*/
+}
+
+/*讓每個選項之間有距離*/
+.nav-links li {
+    margin-left:20px !important;       /*每個選項推開固定 25px*/
+    display: flex;
+    align-items: center;
+}
+
+/*裝飾超連結文字*/
+.nav-links a {
+    text-decoration: none;   /*去掉底線*/
+    color: #333;             /*文字顏色*/
+    font-weight: bold;       /*加粗*/
+    display: flex;           /*讓圖示跟文字對齊更穩*/
+    align-items: center;
+    white-space: nowrap;     /*防止文字換行擠壓間距*/
+    transition: all 0.3s;    /*讓變色更平滑*/
+}
+
+/* 圖示穩定器：給予固定寬度防止載入時跳動 */
+.nav-links i {
+    width: 25px;             /* 預留固定寬度，確保間距永遠一致 */
+    text-align: center;
+    display: inline-block;  /*<i>預設為元素，不接受寬度設定，阻擋後才可以設定*/
+}
+
+.nav-links li a:not(.contact-link):hover {
+    background-color: #cfad3b; /*改變背景顏色(變成橘色)*/
+    color: white;              /*改變文字顏色(變成白色，這樣才看得清楚)*/
+    border-radius: 4px;        /*加一點小圓角比較好看*/
+    padding: 5px 10px;         /*給點空間讓背景色好看*/
+    margin: -5px -10px;        /*抵銷 padding 避免撐大間距*/
+}
+
+/*電話號碼消失 (保留你原本想要的顏色設定)*/
+.contact-link:hover {
+    color: #f8f9fa;    /*改變文字顏色(變成白色，這樣才看得清楚)*/
+}
+
+/*電話跟電話號碼距離*/
+.contact-link i { 
+    margin-right: 10px; /* 這裡控制圖示與號碼的距離 */
+}
+
+.logo {
+    display: flex;       /*核心：讓裡面的圖和字橫著排*/
+    align-items: center; /* 讓圖和字在高度上「置中對齊」 */
+    gap: 10px;           /* 設定圖跟字之間的間距 */
+}
+
+.logo-img {
+    height: 40px;        /* 限制 Logo 的高度（依你的需求調整） */
+    width: auto;         /* 寬度自動縮放，才不會變形 */
+}
+
+.logo span {
+    font-size: 24px;     /* 調整文字大小 */
+    font-weight: bold;   /* 讓文字加粗 */
+    color: #333;
+}
+
+/*漢堡*/
+
+/*先把漢堡按鈕藏起來*/
+.menu-toggle {
+    display: none;
+    cursor: pointer; /*滑鼠碰到變小手*/
+    flex-direction: column; /*三條線由上到下*/
+}
+
+.bar {
+    width: 25px; /*寬度*/
+    height: 3px; /*厚度*/
+    background-color: #333; /*線條顏色*/
+    margin: 3px 0; /*線之間的上下間距*/
+    transition: 0.4s; /*動起來較流暢*/
+}
+
+/* 圖示顏色與大小 */
+.fa-phone{
+    color: #28a745;
+    font-size: 22px;
+}
+
+.fa-facebook-f{
+    color: #1877F2;
+    font-size: 22px;
+}
+.fa-youtube{
+    color: #FF0000;
+    font-size: 22px;
+}
+
+/*當螢幕寬度小於768px(手機版)漢堡出現*/
+@media screen and (max-width:768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none; /*隱藏原本橫向的選單*/
+        flex-direction: column; /*改成直向排列 */
+        width: 100%; /*寬度撐滿螢幕*/
+        position: absolute; /*讓選單浮在內容上方*/
+        top: 70px; /*調整與頂部距離*/
+        left: 0;
+        background-color: #fff;
+        padding: 20px 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-links li {
+        margin: 15px 0; /* 手機版改成上下間距 */
+        justify-content: center;
+    }
+
+    /*當選單被啟動時，我們再把它顯示出來*/
+    .nav-links.active {
+        display: flex;
+    }
+}
